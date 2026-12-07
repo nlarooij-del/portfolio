@@ -16,17 +16,18 @@ const tabs = [
 	{ label: 'Outside work' },
 ];
 
+// Real design work (not side projects) is listed first and rendered bold.
 const aiWork = [
-	'Three alternative information architectures, compared and validated with a tree test',
-	'A look & feel and design system for an early-stage SaaS product',
-	'A human-gated UX pipeline that takes a problem from research to tested design',
-	'Several case study presentations',
-	'A documentation site for a small component library',
-	'An iOS Pomodoro timer app',
-	'Two macOS menu bar apps: a colour picker and a quick-notes app',
-	'A tool that previews how links look when shared',
-	'A weather dashboard and a drag-and-drop mood board',
-	'A 3D model of the outside of my house, built mostly from Google Maps',
+	{ text: 'Three alternative information architectures, compared and validated with a tree test', realWork: true },
+	{ text: 'A look & feel and design system for an early-stage SaaS product', realWork: true },
+	{ text: 'A human-gated UX pipeline that takes a problem from research to tested design', realWork: true },
+	{ text: 'Several case study presentations' },
+	{ text: 'A documentation site for a small component library' },
+	{ text: 'An iOS Pomodoro timer app' },
+	{ text: 'Two macOS menu bar apps: a colour picker and a quick-notes app' },
+	{ text: 'A tool that previews how links look when shared' },
+	{ text: 'A weather dashboard and a drag-and-drop mood board' },
+	{ text: 'A 3D model of the outside of my house, built mostly from Google Maps' },
 ];
 
 const photos = [
@@ -94,7 +95,7 @@ const photos = [
 				</p>
 				<p class="list-label">Things I've made with AI</p>
 				<ul class="ai-list">
-					{aiWork.map((item) => <li>{item}</li>)}
+					{aiWork.map((item) => <li>{item.realWork ? <b>{item.text}</b> : item.text}</li>)}
 				</ul>
 			</div>
 			<div class="flag-collage">

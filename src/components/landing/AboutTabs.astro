@@ -11,8 +11,8 @@ import foodImg from '../../assets/landing/food.jpeg';
 
 const tabs = [
 	{ label: 'Experience outside of fintech' },
+	{ label: "What AI'm up to", accent: 'AI' },
 	{ label: 'Growing others' },
-	{ label: "What AI'm up to" },
 	{ label: 'Outside work' },
 ];
 
@@ -46,7 +46,15 @@ const photos = [
 			{
 				tabs.map((tab, i) => (
 					<button type="button" data-tab={i} class:list={{ active: i === 0 }}>
-						{tab.label}
+						{tab.accent ? (
+							<>
+								{tab.label.split(tab.accent)[0]}
+								<span class="accent">{tab.accent}</span>
+								{tab.label.split(tab.accent)[1]}
+							</>
+						) : (
+							tab.label
+						)}
 					</button>
 				))
 			}
@@ -77,21 +85,6 @@ const photos = [
 
 		<div class="panel" data-panel="1" hidden>
 			<div class="text">
-				<h3>Growing others</h3>
-				<p>
-					I love growing other designers. I've hired, coached, and managed people throughout my
-					career: leading Albelli's first UX Chapter, mentoring designers at ING, coaching students
-					at the Amsterdam University of Applied Sciences, and organizing Amsterdam's UX Monthly
-					meetup for over a year.
-				</p>
-			</div>
-			<div class="plain-image">
-				<Image src={workshopImg} alt="Workshop session: participants gathered around a wall of sticky notes" />
-			</div>
-		</div>
-
-		<div class="panel" data-panel="2" hidden>
-			<div class="text">
 				<h3>What <span class="accent">AI</span>'m up to</h3>
 				<p>
 					I'm based in the Netherlands, close to Amsterdam, where most of my network and
@@ -109,6 +102,21 @@ const photos = [
 				<Image src={rightNowImg} alt="Pixel-art Dutch flag" class="f2" />
 				<Image src={rightNowImg} alt="Pixel-art Dutch flag" class="f3" />
 				<Image src={rightNowImg} alt="Pixel-art Dutch flag" class="f4" />
+			</div>
+		</div>
+
+		<div class="panel" data-panel="2" hidden>
+			<div class="text">
+				<h3>Growing others</h3>
+				<p>
+					I love growing other designers. I've hired, coached, and managed people throughout my
+					career: leading Albelli's first UX Chapter, mentoring designers at ING, coaching students
+					at the Amsterdam University of Applied Sciences, and organizing Amsterdam's UX Monthly
+					meetup for over a year.
+				</p>
+			</div>
+			<div class="plain-image">
+				<Image src={workshopImg} alt="Workshop session: participants gathered around a wall of sticky notes" />
 			</div>
 		</div>
 
@@ -207,6 +215,7 @@ const photos = [
 		font-weight: 600;
 		letter-spacing: -0.02em;
 	}
+	.tab-row .accent,
 	.text h3 .accent {
 		color: var(--color-accent-blue);
 	}
